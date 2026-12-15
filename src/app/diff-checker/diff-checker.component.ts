@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { ParsedDiff, Line, ChangeListArray } from '../types';
 
 
@@ -7,6 +7,8 @@ import { diffArrays } from 'diff';
 import hash from 'object-hash';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-diff-checker',
   templateUrl: './diff-checker.component.html',
   styleUrls: ['./diff-checker.component.scss']

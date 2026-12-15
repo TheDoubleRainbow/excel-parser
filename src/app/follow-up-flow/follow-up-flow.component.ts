@@ -1,8 +1,10 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { Line } from '../types';
 import { HeadersConfig, DefaultFilters } from './../settings';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-follow-up-flow',
   templateUrl: './follow-up-flow.component.html',
   styleUrls: ['./follow-up-flow.component.scss'],

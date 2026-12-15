@@ -1,9 +1,11 @@
-import { Component, OnInit, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, EventEmitter, Output } from '@angular/core';
 
 import { diffArrays } from 'diff';
 import { ChangeListArray } from '../types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-nlu-diff-checker',
   templateUrl: './nlu-diff-checker.component.html',
   styleUrls: ['./nlu-diff-checker.component.scss']
