@@ -1,40 +1,54 @@
 <div [class]="{ 'is-active' : isModalActive }" class="modal">
-    <div class="modal-background" (click)="toggleModal()"></div>
-    <div class="modal-content">  
-        <div *ngIf="commandLines">
-            <table *ngIf="commandLines?.length > 0" class="table is-striped is-fullwidth">    
-                <thead>
-                    <th>line ID</th>
-                    <ng-container *ngFor="let item of commandColumnIDs">
-                        <th>{{headers[item]}}</th>
-                    </ng-container>
-                </thead>   
-                <tbody>
-                    <tr *ngFor="let line of commandLines" class="result-variant">
-                        <td>{{line.row}}</td>
-                        <ng-container *ngFor="let key of objectKeys(line.columns)">
-                            <td *ngIf="line.columns[key] && key != 'E'">{{line.columns[key]}}</td>        
-                            <td *ngIf="key == 'E'">
-                                <tr>
-                                    <ng-container *ngFor="let item of slotsHeadersKeys">
-                                        <th>{{slotsHeaders[item]}}</th>
-                                    </ng-container>
-                                </tr>
-                                <tr *ngFor="let item of line.columns[key]">
-                                    <ng-container *ngFor="let key of objectKeys(item)">
-                                        <td>{{item[key]}}</td>
-                                    </ng-container>
-                                </tr>                              
-                            </td>                               
-                        </ng-container>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div *ngIf="!isModalHasContent" class="notification is-danger is-light">
-            Please upload <strong>Command mapping</strong> file
-        </div>
-    </div>
+  <div class="modal-background" (click)="toggleModal()"></div>
+  <div class="modal-content">
+    @if (commandLines) {
+      <div>
+        @if (commandLines?.length > 0) {
+          <table class="table is-striped is-fullwidth">
+            <thead>
+              <th>line ID</th>
+              @for (item of commandColumnIDs; track item) {
+                <th>{{headers[item]}}</th>
+              }
+            </thead>
+            <tbody>
+              @for (line of commandLines; track line) {
+                <tr class="result-variant">
+                  <td>{{line.row}}</td>
+                  @for (key of objectKeys(line.columns); track key) {
+                    @if (line.columns[key] && key != 'E') {
+                      <td>{{line.columns[key]}}</td>
+                    }
+                    @if (key == 'E') {
+                      <td>
+                        <tr>
+                          @for (item of slotsHeadersKeys; track item) {
+                            <th>{{slotsHeaders[item]}}</th>
+                          }
+                        </tr>
+                        @for (item of line.columns[key]; track item) {
+                          <tr>
+                            @for (key of objectKeys(item); track key) {
+                              <td>{{item[key]}}</td>
+                            }
+                          </tr>
+                        }
+                      </td>
+                    }
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+    @if (!isModalHasContent) {
+      <div class="notification is-danger is-light">
+        Please upload <strong>Command mapping</strong> file
+      </div>
+    }
+  </div>
 
-    <button class="modal-close is-large" aria-label="close" (click)="toggleModal()"></button>
+  <button class="modal-close is-large" aria-label="close" (click)="toggleModal()"></button>
 </div>

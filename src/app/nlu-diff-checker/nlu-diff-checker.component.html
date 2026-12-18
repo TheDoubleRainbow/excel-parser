@@ -3,14 +3,14 @@
     <div class="file-pick">
       <span class="label">First file: </span>
       <input
-      accept = ".nluspec" multiple="false"
-      (change) = "loadFile($event, 'first')" type="file" />
+        accept = ".nluspec" multiple="false"
+        (change) = "loadFile($event, 'first')" type="file" />
     </div>
     <div class="file-pick">
       <span class="label">Second file: </span>
       <input
-      accept = ".nluspec" multiple="false"
-      (change) = "loadFile($event, 'second')" type="file" />
+        accept = ".nluspec" multiple="false"
+        (change) = "loadFile($event, 'second')" type="file" />
     </div>
   </div>
   <div class="check" (click) = "check()" >
@@ -18,16 +18,20 @@
   </div>
   <div class="lines">
     Topic example: <div class="tag" (click) = "topicClick($event)">General.Send</div>
-    <ng-container *ngFor="let line of changeList">
-      <div *ngFor="let value of line.value" class="line" [class]="{
+    @for (line of changeList; track line) {
+      @for (value of line.value; track value) {
+<div class="line" [class]="{
         'added': line.type === 'added',
         'removed': line.type === 'removed'
       }">
-        {{value}}
+          {{value}}
+        </div>
+      }
+    }
+    @if (checked && !changeList.length) {
+      <div class="no-changes">
+        No changes detected
       </div>
-    </ng-container>
-    <div class="no-changes" *ngIf="checked && !changeList.length">
-      No changes detected
-    </div>
+    }
   </div>
 </div>

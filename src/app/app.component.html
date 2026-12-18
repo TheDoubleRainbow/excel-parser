@@ -20,76 +20,96 @@
         </div>
       </div>
     </div>
-    <hr *ngIf="sheetNames" />
-    <div class="sheet-selector" *ngIf="sheetNames && !loadedFromLocalStorage">
-      <h2 class="subtitle">Select sheet</h2>
-      <div class="select">
-        <select (change) = "selectSheet($event)">
-          <option *ngFor="let name of sheetNames" class="sheet-name">{{name}}</option>
-        </select>
+    @if (sheetNames) {
+      <hr />
+    }
+    @if (sheetNames && !loadedFromLocalStorage) {
+      <div class="sheet-selector">
+        <h2 class="subtitle">Select sheet</h2>
+        <div class="select">
+          <select (change) = "selectSheet($event)">
+            @for (name of sheetNames; track name) {
+              <option class="sheet-name">{{name}}</option>
+            }
+          </select>
+        </div>
       </div>
-    </div>
-    <div *ngIf="fileName || commandFileName" class="file-list">
-      <h2 class="subtitle">Files loaded:</h2>
-      <span *ngIf="fileName"><span class="checkmark">&#10004;</span> <span class="filename">{{fileName}}</span> with <span class="filename">{{selectedName}}</span> sheet</span><br />
-      <span *ngIf="commandFileName"><span class="checkmark">&#10004;</span>  <span class="filename">{{commandFileName}}</span></span>
+    }
+    @if (fileName || commandFileName) {
+      <div class="file-list">
+        <h2 class="subtitle">Files loaded:</h2>
+        @if (fileName) {
+          <span><span class="checkmark">&#10004;</span> <span class="filename">{{fileName}}</span> with <span class="filename">{{selectedName}}</span> sheet</span>
+          }<br />
+          @if (commandFileName) {
+            <span><span class="checkmark">&#10004;</span>  <span class="filename">{{commandFileName}}</span></span>
+          }
+        </div>
+      }
     </div>
   </div>
-</div>
 
-<div class="box-wrap">
-  <div class="follow-up-box box" *ngIf="lines" [class]="{'spoiled' : isSpoiled.followUp}">
-    <div class="spoiler" (click) = "spoil('followUp')">
-      <span class="spoiler-switch">{{isSpoiled.followUp ? '+' : '-'}}</span> Follow-Up
-    </div>
-    <app-follow-up-flow
-        [fileType] = "fileType"
-        [lines]="lines"
-        [selectedFilterValue]="selectedFilterValue"
-        [followUpFromSearch]="followUpFromSearch"
-        [columnIDs] = "columnIDs"
-        (commandClick)="onCommandClick($event)"
-    ></app-follow-up-flow>
+  <div class="box-wrap">
+    @if (lines) {
+      <div class="follow-up-box box" [class]="{'spoiled' : isSpoiled.followUp}">
+        <div class="spoiler" (click) = "spoil('followUp')">
+          <span class="spoiler-switch">{{isSpoiled.followUp ? '+' : '-'}}</span> Follow-Up
+        </div>
+        <app-follow-up-flow
+          [fileType] = "fileType"
+          [lines]="lines"
+          [selectedFilterValue]="selectedFilterValue"
+          [followUpFromSearch]="followUpFromSearch"
+          [columnIDs] = "columnIDs"
+          (commandClick)="onCommandClick($event)"
+        ></app-follow-up-flow>
+      </div>
+    }
   </div>
-</div>
 
-<div class="box-wrap">
-  <div class="search-box box"  *ngIf="lines" [class]="{'spoiled' : isSpoiled.search}">
-    <div class="spoiler" (click) = "spoil('search')">
-      <span class="spoiler-switch">{{isSpoiled.search ? '+' : '-'}}</span> Search
-    </div>
-    <app-search [fileType] = "fileType" [lines] = "lines" [columnIDs] = "columnIDs" (commandClick)="onCommandClick($event)" (followUpClick)="onFollowUp($event)"></app-search>
+  <div class="box-wrap">
+    @if (lines) {
+      <div class="search-box box"  [class]="{'spoiled' : isSpoiled.search}">
+        <div class="spoiler" (click) = "spoil('search')">
+          <span class="spoiler-switch">{{isSpoiled.search ? '+' : '-'}}</span> Search
+        </div>
+        <app-search [fileType] = "fileType" [lines] = "lines" [columnIDs] = "columnIDs" (commandClick)="onCommandClick($event)" (followUpClick)="onFollowUp($event)"></app-search>
+      </div>
+    }
   </div>
-</div>
 
-<div class="box-wrap">
-  <div class="search-box box"  *ngIf="lines" [class]="{'spoiled' : isSpoiled.nluDiffChecker}">
-    <div class="spoiler" (click) = "spoil('nluDiffChecker')">
-      <span class="spoiler-switch">{{isSpoiled.nluDiffChecker ? '+' : '-'}}</span> NLUSpec diff checker
-    </div>
-    <app-nlu-diff-checker (topicClicked) = "onTopicClick($event)">
-    </app-nlu-diff-checker>
+  <div class="box-wrap">
+    @if (lines) {
+      <div class="search-box box"  [class]="{'spoiled' : isSpoiled.nluDiffChecker}">
+        <div class="spoiler" (click) = "spoil('nluDiffChecker')">
+          <span class="spoiler-switch">{{isSpoiled.nluDiffChecker ? '+' : '-'}}</span> NLUSpec diff checker
+        </div>
+        <app-nlu-diff-checker (topicClicked) = "onTopicClick($event)">
+        </app-nlu-diff-checker>
+      </div>
+    }
   </div>
-</div>
 
-<div class="box-wrap">
-  <div class="search-box box"  *ngIf="lines" [class]="{'spoiled' : isSpoiled.diffChecker}">
-    <div class="spoiler" (click) = "spoil('diffChecker')">
-      <span class="spoiler-switch">{{isSpoiled.diffChecker ? '+' : '-'}}</span> Excel diff checker (experimental)
-    </div>
-    <app-diff-checker
-    (fileLoad) = "onDiffFileLoad($event)"
-    (sheetSelect) = "onDiffSheetSelect($event)"
-    [diffData] = "diffData"
-    >
-    </app-diff-checker>
+  <div class="box-wrap">
+    @if (lines) {
+      <div class="search-box box"  [class]="{'spoiled' : isSpoiled.diffChecker}">
+        <div class="spoiler" (click) = "spoil('diffChecker')">
+          <span class="spoiler-switch">{{isSpoiled.diffChecker ? '+' : '-'}}</span> Excel diff checker (experimental)
+        </div>
+        <app-diff-checker
+          (fileLoad) = "onDiffFileLoad($event)"
+          (sheetSelect) = "onDiffSheetSelect($event)"
+          [diffData] = "diffData"
+          >
+        </app-diff-checker>
+      </div>
+    }
   </div>
-</div>
 
-<app-popup
-  [isModalActive] = "modalActive"
-  [isModalHasContent] = "modalHasContent"
-  [commandColumnIDs] = "commandColumnIDs"
-  [commandLines] = "findColumn"
-  (popupClose)="onPopupClose()"
-></app-popup>
+  <app-popup
+    [isModalActive] = "modalActive"
+    [isModalHasContent] = "modalHasContent"
+    [commandColumnIDs] = "commandColumnIDs"
+    [commandLines] = "findColumn"
+    (popupClose)="onPopupClose()"
+  ></app-popup>

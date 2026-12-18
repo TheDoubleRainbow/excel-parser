@@ -3,14 +3,14 @@
     <div class="file-pick">
       <span class="label">First file: </span>
       <input
-      accept = ".xls, .xlsx, .xlsm" multiple="false"
-      (change) = "loadFile($event, 'firstDiff')" type="file" />
+        accept = ".xls, .xlsx, .xlsm" multiple="false"
+        (change) = "loadFile($event, 'firstDiff')" type="file" />
     </div>
     <div class="file-pick">
       <span class="label">Second file: </span>
       <input
-      accept = ".xls, .xlsx, .xlsm" multiple="false"
-      (change) = "loadFile($event, 'secondDiff')" type="file" />
+        accept = ".xls, .xlsx, .xlsm" multiple="false"
+        (change) = "loadFile($event, 'secondDiff')" type="file" />
     </div>
   </div>
   <div class="sheet-selector">
@@ -22,22 +22,30 @@
     <div class="select">
       <select (change) = "sheetSelected($event)">
         <option class="sheet-name">Select sheet name</option>
-        <option *ngFor="let item of sameSheetNames" class="sheet-name">{{item}}</option>
+        @for (item of sameSheetNames; track item) {
+          <option class="sheet-name">{{item}}</option>
+        }
       </select>
     </div>
-    <div class="diff-conclusion" *ngIf="checkedFlag">{{changeList.length ? 'Sheets are different' : 'No difference detected'}}</div>
+    @if (checkedFlag) {
+      <div class="diff-conclusion">{{changeList.length ? 'Sheets are different' : 'No difference detected'}}</div>
+    }
     <div class="changes">
       <table class="table">
-        <ng-container *ngFor="let items of changeList">
-          <tr *ngFor="let item of items.value" [class] = "items.type">
-            <td>
-              {{getDataFromHash(item).row}}
-            </td>
-            <td *ngFor="let value of getDataFromHash(item).values">
-              {{value}}
-            </td>
-          </tr>
-        </ng-container>
+        @for (items of changeList; track items) {
+          @for (item of items.value; track item) {
+            <tr [class] = "items.type">
+              <td>
+                {{getDataFromHash(item).row}}
+              </td>
+              @for (value of getDataFromHash(item).values; track value) {
+                <td>
+                  {{value}}
+                </td>
+              }
+            </tr>
+          }
+        }
       </table>
     </div>
   </div>
